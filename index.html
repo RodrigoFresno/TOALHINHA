@@ -52,7 +52,43 @@ body.susto #balao{color:#fff}
 body[data-fundo="banheiro"] #sombra{bottom:2.6%}
 #tapete{bottom:-.6%;left:-15%;right:-15%;height:7.5%;background:radial-gradient(ellipse at center,#ffd7e8 0 55%,#f49ac1 56% 78%,#e56aa0 79% 100%);box-shadow:none;z-index:0}
 #suporte{display:none!important}
-</style><script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script><script src="assets-11.js"></script><script src="assets-12.js"></script><script src="assets-13.js"></script><script src="assets-14.js"></script><script src="assets-15.js"></script><script src="assets-16.js"></script><script src="assets-17.js"></script><script src="assets-18.js"></script><script src="assets-19.js"></script><script src="assets-resolver.js"></script></head><body data-fundo="banheiro" data-modo="normal"><div id="veu"></div>
+
+/* ===== Intro aprovada: banheiro escuro, interruptor cartunesco na
+   parede (sem aviso nenhum, só tocar nele), luz pisca, ela pendurada
+   menorzinha na barrinha de olhinho fechado, abre o olhinho bravo e
+   resmunga "Ah, mas que porra?" na voz real, cai e vem andandinha
+   com o pezinho real até o tapete, na posição do jogo. ===== */
+#intro{position:fixed;inset:0;overflow:hidden;z-index:30;background:#04100e;transition:opacity .35s}
+#intro.fim{opacity:0;pointer-events:none}
+#introFundo{position:absolute;inset:0;background:url(intro-fundo.webp) 82% center/cover no-repeat;filter:brightness(.1) saturate(.55)}
+#intro.play #introFundo{animation:introAcende 1.05s steps(1,end) forwards}
+@keyframes introAcende{0%{filter:brightness(.1) saturate(.55)}18%{filter:brightness(.72) saturate(.9)}30%{filter:brightness(.16) saturate(.6)}46%{filter:brightness(.92) saturate(1)}58%{filter:brightness(.38) saturate(.8)}72%,100%{filter:brightness(1) saturate(1)}}
+#introVeu{position:absolute;inset:0;background:radial-gradient(circle at 58% 38%,transparent 0 26%,rgba(0,0,0,.58) 100%);opacity:1;pointer-events:none;z-index:3}
+#intro.play #introVeu{animation:introVeu 1.05s steps(1,end) forwards}
+@keyframes introVeu{0%,30%{opacity:1}46%{opacity:.25}58%{opacity:.7}72%,100%{opacity:.1}}
+/* camadas igual ao Picsart dele: fundo sem barrinha, barrinha inteira,
+   toalha, só a ponta direita da barrinha por cima da dobrinha */
+#introBarrinha,#introPonta{position:absolute;left:calc(82vw - 11.85dvh);top:33.53dvh;width:17.77dvh;filter:brightness(.22) saturate(.6);pointer-events:none}
+#introBarrinha{z-index:4}
+#introPonta{z-index:6;clip-path:inset(0 0 0 79%)}
+#intro.play #introBarrinha,#intro.play #introPonta{animation:introElaLuz 1.05s steps(1,end) forwards}
+#interruptor{position:absolute;left:6%;top:34.5%;width:58px;height:84px;z-index:7;margin:0;padding:0;border:3px solid #24423d;border-radius:13px;cursor:pointer;background:linear-gradient(165deg,#fff8df 0%,#f3e9c8 55%,#e2d3a8 100%);box-shadow:4px 5px 0 rgba(10,35,30,.45),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(160,135,80,.35);filter:brightness(.62) saturate(.8)}
+#intro.play #interruptor{pointer-events:none;animation:introInterruptorLuz 1.05s steps(1,end) forwards}
+@keyframes introInterruptorLuz{0%{filter:brightness(.62) saturate(.8)}18%{filter:brightness(.95) saturate(1)}30%{filter:brightness(.7) saturate(.85)}46%{filter:brightness(1) saturate(1)}58%{filter:brightness(.8) saturate(.9)}72%,100%{filter:brightness(1) saturate(1)}}
+#interruptor .tecla{position:absolute;left:11px;right:11px;top:17px;bottom:17px;border:3px solid #24423d;border-radius:9px;background:linear-gradient(180deg,#fffdf4 0%,#f7efd2 42%,#cdbb8d 52%,#e9dcb4 100%);box-shadow:inset 0 7px 5px rgba(120,95,45,.35),inset 0 -3px 3px rgba(255,255,255,.8),2px 3px 0 rgba(10,35,30,.3);transition:background .09s,box-shadow .09s,transform .09s}
+#intro.play #interruptor .tecla{transform:translateY(1px);background:linear-gradient(180deg,#e9dcb4 0%,#cdbb8d 48%,#f7efd2 58%,#fffdf4 100%);box-shadow:inset 0 -7px 5px rgba(120,95,45,.35),inset 0 3px 3px rgba(255,255,255,.8),2px 3px 0 rgba(10,35,30,.3)}
+#interruptor .parafuso{position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border:2px solid #24423d;border-radius:50%;background:linear-gradient(135deg,#fdf6da,#c9b586)}
+#interruptor .parafuso::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:2px;margin-top:-1px;background:#24423d;transform:rotate(38deg)}
+#interruptor .parafuso.cima{top:4px}
+#interruptor .parafuso.baixo{bottom:4px}
+#interruptor:active{transform:translate(1px,1px)}
+#introEla{position:absolute;left:74%;top:32.35%;height:26.5dvh;aspect-ratio:900/1100;z-index:5;transform:translateX(-50%);transform-origin:50% 4%;will-change:left,top,height,transform;filter:brightness(.22) saturate(.6) drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+#intro.play #introEla{animation:introElaLuz 1.05s steps(1,end) forwards}
+@keyframes introElaLuz{0%{filter:brightness(.22) saturate(.6) drop-shadow(0 10px 10px rgba(0,0,0,.45))}18%{filter:brightness(.82) saturate(.95) drop-shadow(0 10px 10px rgba(0,0,0,.3))}30%{filter:brightness(.32) saturate(.7) drop-shadow(0 10px 10px rgba(0,0,0,.4))}46%{filter:brightness(1) saturate(1) drop-shadow(0 10px 10px rgba(0,0,0,.28))}58%{filter:brightness(.5) saturate(.85) drop-shadow(0 10px 10px rgba(0,0,0,.35))}72%,100%{filter:brightness(1) saturate(1) drop-shadow(0 10px 10px rgba(0,0,0,.28))}}
+#introEla img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+#introEla img.on{opacity:1}
+#introSombra{position:absolute;left:74%;top:66.5%;width:34vw;height:3.2dvh;z-index:4;pointer-events:none;opacity:0;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.36),rgba(0,0,0,0) 68%)}
+</style><script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script><script src="assets-11.js"></script><script src="assets-12.js"></script><script src="assets-13.js"></script><script src="assets-14.js"></script><script src="assets-15.js"></script><script src="assets-16.js"></script><script src="assets-17.js"></script><script src="assets-18.js"></script><script src="assets-19.js"></script><script src="assets-resolver.js"></script></head><body data-fundo="banheiro" data-modo="normal"><div id="veu"></div><div id="intro" aria-label="Intro da Toalhinha"><div id="introFundo"></div><img id="introBarrinha" src="intro-barrinha.png" alt=""><button id="interruptor" type="button" aria-label="Interruptor"><span class="parafuso cima"></span><span class="tecla"></span><span class="parafuso baixo"></span></button><div id="introSombra"></div><div id="introEla"><img data-f="blink" class="on" src="sprites/blink.webp" alt=""><img data-f="brava" src="sprites/brava.webp" alt=""><img data-f="bravaAberta" src="sprites/brava-aberta.webp" alt=""><img data-f="bravaPequena" src="sprites/brava-pequena.webp" alt=""><img data-f="passoA" src="sprites/brava-passo-a.webp" alt=""><img data-f="passoB" src="sprites/brava-passo-b.webp" alt=""><img data-f="normal" src="sprites/normal.webp" alt=""></div><img id="introPonta" src="intro-barrinha.png" alt=""><div id="introVeu"></div></div>
 <img id="logo" src="logo-toalhinha.png" alt="TOALHINHA">
 <div id="balao">Toca em mim… quer ficar doidão?</div>
 <div id="palco"><svg id="cenaBanheiro" class="banheiro-sp" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -409,5 +445,83 @@ document.addEventListener('pointerup',()=>{
   if(sustoFeito||falando||sequencia)return;
   if(!primeira&&Math.random()<1/40)jumpscare();
 },{passive:true});
+
+/* ===== Intro: só o interruptor da parede inicia ===== */
+(function(){
+  const intro=document.getElementById('intro');
+  const ela=document.getElementById('introEla');
+  const sombra=document.getElementById('introSombra');
+  const interruptor=document.getElementById('interruptor');
+  const frames={};
+  intro.querySelectorAll('#introEla img').forEach(i=>{frames[i.dataset.f]=i;i.decode&&i.decode().catch(()=>{});});
+  const asset=p=>(window.toalhinhaAsset?window.toalhinhaAsset(p):p);
+  const cliqueReal=new Audio(asset('audio-orig/interruptor-real.mp3'));cliqueReal.preload='auto';
+  const resmungo=new Audio(asset('audio-orig/que-porra-alto.mp3'));resmungo.preload='auto';
+  let tocando=false,audioCtx=null;
+  sequencia=true;
+  function mostrar(nome){Object.entries(frames).forEach(([k,img])=>img.classList.toggle('on',k===nome));}
+  function som(tipo){
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.connect(g).connect(audioCtx.destination);
+      if(tipo==='queda'){
+        o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(52,t+.22);
+        g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);
+        o.start(t);o.stop(t+.28);
+      }else{
+        o.type='sine';o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(110,t+.07);
+        g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);
+        o.start(t);o.stop(t+.1);
+      }
+    }catch(e){}
+  }
+  function tocar(){
+    if(tocando)return;tocando=true;
+    try{cliqueReal.currentTime=0;cliqueReal.play().catch(()=>{});}catch(e){}
+    intro.classList.add('play');
+    setTimeout(()=>{mostrar('bravaAberta');try{resmungo.currentTime=0;resmungo.play().catch(()=>{});}catch(e){}},1250);
+    setTimeout(()=>mostrar('bravaPequena'),1420);
+    setTimeout(()=>mostrar('bravaAberta'),1560);
+    setTimeout(()=>mostrar('brava'),1780);
+    ela.animate([
+      {left:'74%',top:'32.35%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(1,1)'},
+      {left:'74%',top:'40.2%',height:'26.5dvh',transform:'translateX(-50%) rotate(-1deg) scale(.985,1.035)',offset:.62},
+      {left:'74%',top:'41.3%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(1.06,.88)',offset:.8},
+      {left:'74%',top:'40.7%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(.99,1.02)',offset:.92},
+      {left:'74%',top:'41%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(1,1)'}
+    ],{duration:680,delay:2000,easing:'cubic-bezier(.35,.65,.35,1)',fill:'forwards'});
+    sombra.animate([
+      {left:'74%',top:'67.5%',width:'24vw',opacity:0},
+      {left:'74%',top:'67.5%',width:'32vw',opacity:.75,offset:.8},
+      {left:'74%',top:'67.5%',width:'30vw',opacity:.65}
+    ],{duration:680,delay:2000,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>som('queda'),2540);
+    const passos=[],total=8;
+    for(let i=0;i<=total;i++){
+      const pr=i/total,suave=pr*pr*(3-2*pr);
+      const bob=(i===0||i===total)?0:-0.22;
+      const tombo=(i===0||i===total)?0:(i%2?.7:-.7);
+      passos.push({left:(74+(50-74)*suave)+'%',top:(41+(40.5-41)*suave+bob)+'%',height:(26.5+(47-26.5)*suave)+'dvh',transform:'translateX(-50%) rotate('+tombo+'deg) scale(1,1)',offset:pr});
+    }
+    ela.animate(passos,{duration:1650,delay:2750,easing:'linear',fill:'forwards'});
+    sombra.animate([
+      {left:'74%',top:'67.5%',width:'30vw',opacity:.65},
+      {left:'61%',top:'76%',width:'46vw',opacity:.75,offset:.5},
+      {left:'50%',top:'86.8%',width:'62vw',opacity:.8}
+    ],{duration:1650,delay:2750,easing:'ease-in-out',fill:'forwards'});
+    for(let i=1;i<total;i++)setTimeout(()=>{som('passo');mostrar(i%2?'passoA':'passoB');},2750+i*(1650/total));
+    setTimeout(()=>mostrar('passoA'),2750);
+    setTimeout(()=>mostrar('blink'),4420);
+    setTimeout(()=>mostrar('normal'),4560);
+    setTimeout(()=>{
+      intro.classList.add('fim');
+      sequencia=false;desbloqueada=true;
+      setTimeout(()=>intro.remove(),450);
+    },5050);
+  }
+  interruptor.addEventListener('click',e=>{e.stopPropagation();tocar();});
+})();
 marcaBotoes();render();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>
