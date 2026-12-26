@@ -25,9 +25,9 @@ body[data-fundo="banheiro"] #suporte,body[data-fundo="banheiro"] #tapete{display
 
 #logo{position:relative;z-index:3;width:min(74vw,300px);height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 #balao{max-width:min(78vw,290px);margin-top:4px;background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 42%,rgba(255,255,255,.01) 68%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(1.5px) saturate(2) brightness(1.1);backdrop-filter:blur(1.5px) saturate(1.9) brightness(1.08);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.20),inset 0 1px 1px rgba(255,255,255,1),inset 0 -10px 16px rgba(255,255,255,.14),inset 8px 0 14px rgba(255,255,255,.10);border-radius:999px;padding:5px 12px;font-size:13.5px;line-height:1.3;text-align:center;z-index:3;color:#10222b;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-#palco{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;position:relative;padding-top:10px}
-#toalha{height:min(50vh,520px);max-width:94vw;aspect-ratio:900/1100;cursor:pointer}
-@media (max-height:720px){#toalha{height:34vh}#logo{width:min(62vw,230px)}#balao{font-size:12.5px;padding:4px 10px;max-width:min(82vw,270px)}button{padding:6px 3px;font-size:12.5px}}
+#palco{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;min-height:0;position:relative;padding-top:10px}
+#toalha{height:min(47vh,500px);max-width:94vw;aspect-ratio:900/1100;cursor:pointer}
+@media (max-height:720px){#toalha{height:40vh}#logo{width:min(62vw,230px)}#balao{font-size:12.5px;padding:4px 10px;max-width:min(82vw,270px)}button{padding:6px 3px;font-size:12.5px}}
 #toalha{position:relative}#toalha img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0;pointer-events:none}#toalha img.on{opacity:1}
 .botoes{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;max-width:400px;z-index:3;padding:7px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.01) 70%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(2px) saturate(1.9) brightness(1.07);backdrop-filter:blur(2px) saturate(1.9) brightness(1.07);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,1),inset 0 -12px 18px rgba(255,255,255,.10),inset 10px 0 16px rgba(255,255,255,.08)}
 button{border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:8px 4px;font-size:14px;font-weight:bold;color:#10222b;text-shadow:0 1px 0 rgba(255,255,255,.7);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(255,255,255,.01) 70%,rgba(255,255,255,.10));-webkit-backdrop-filter:blur(1.5px) saturate(2) brightness(1.1);backdrop-filter:blur(1.5px) saturate(1.9) brightness(1.08);box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,1),inset 0 -9px 14px rgba(255,255,255,.16),inset 7px 0 12px rgba(255,255,255,.10);font-family:inherit}
@@ -39,36 +39,44 @@ button.ativo{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,15
 button:active{transform:scale(.96)}
 #trocarFundo{grid-column:1/-1;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(123,237,159,.07) 45%,rgba(255,255,255,.01) 70%,rgba(123,237,159,.14));font-size:14.5px}
 body[data-fundo="rua"] button,body[data-fundo="rua"] #balao,body[data-fundo="lago"] button,body[data-fundo="lago"] #balao,body[data-fundo="restaurante"] button,body[data-fundo="restaurante"] #balao{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
-</style><script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script><script src="assets-11.js"></script><script src="assets-12.js"></script><script src="assets-13.js"></script><script src="assets-14.js"></script><script src="assets-15.js"></script><script src="assets-16.js"></script><script src="assets-17.js"></script><script src="assets-18.js"></script><script src="assets-19.js"></script><script src="assets-resolver.js"></script></head><body data-fundo="banheiro" data-modo="normal">
+
+/* jumpscare linear: ela vem pra tela cobrindo balao e botoes */
+#veu{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .18s;z-index:2}
+body.susto #palco{z-index:20}
+body.susto #balao{color:#fff}
+#toalha{transform-origin:50% 32%;will-change:transform,filter}
+
+/* pes no chao: sombra de contato + tapete flat do banheiro */
+#sombra{position:absolute;bottom:1.2%;left:16%;right:16%;height:4.2%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.34),rgba(0,0,0,0) 68%);z-index:0;pointer-events:none}
+body[data-fundo="banheiro"] #sombra{bottom:2.6%}
+#tapete{bottom:-.6%;left:-15%;right:-15%;height:7.5%;background:radial-gradient(ellipse at center,#ffd7e8 0 55%,#f49ac1 56% 78%,#e56aa0 79% 100%);box-shadow:none;z-index:0}
+#suporte{display:none!important}
+</style><script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script><script src="assets-11.js"></script><script src="assets-12.js"></script><script src="assets-13.js"></script><script src="assets-14.js"></script><script src="assets-15.js"></script><script src="assets-16.js"></script><script src="assets-17.js"></script><script src="assets-18.js"></script><script src="assets-19.js"></script><script src="assets-resolver.js"></script></head><body data-fundo="banheiro" data-modo="normal"><div id="veu"></div>
 <img id="logo" src="logo-toalhinha.png" alt="TOALHINHA">
 <div id="balao">Toca em mim… quer ficar doidão?</div>
-<div id="palco"><svg id="cenaBanheiro" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-<linearGradient id="parede" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafaf7"/><stop offset=".62" stop-color="#c4e9e3"/><stop offset="1" stop-color="#9fd3cc"/></linearGradient>
-<linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc9c2"/><stop offset="1" stop-color="#5f9d97"/></linearGradient>
-<linearGradient id="espelho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bfe9f2"/><stop offset=".55" stop-color="#eafcff"/><stop offset="1" stop-color="#8fc7d8"/></linearGradient>
-<pattern id="azulejo" width="78" height="39" patternUnits="userSpaceOnUse"><rect width="78" height="39" fill="none"/><path d="M0 .5H78M0 39.5H78M.5 0V39M39.5 0V39" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/></pattern>
-<pattern id="piso" width="65" height="65" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)"><rect width="65" height="65" fill="none"/><path d="M0 .5H65M.5 0V65" stroke="#eafffb" stroke-opacity=".5" stroke-width="2"/></pattern>
+<div id="palco"><svg id="cenaBanheiro" class="banheiro-sp" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<pattern id="azulejo" width="65" height="65" patternUnits="userSpaceOnUse"><rect width="65" height="65" fill="#cdeae4"/><path d="M0 1H65M1 0V65" stroke="#ffffff" stroke-width="3"/></pattern>
 </defs>
-<rect width="390" height="452" fill="url(#parede)"/><rect width="390" height="452" fill="url(#azulejo)"/>
-<rect y="118" width="390" height="26" fill="#2a9d8f"/><rect y="124" width="390" height="3" fill="#ffd166"/><rect y="136" width="390" height="3" fill="#ffd166"/>
-<rect y="452" width="390" height="108" fill="url(#chao)"/><rect y="452" width="390" height="108" fill="url(#piso)"/><rect y="446" width="390" height="10" fill="#ffffff" opacity=".85"/>
+<rect width="390" height="622" fill="url(#azulejo)"/>
+<rect y="622" width="390" height="222" fill="#79aca4"/>
+<path d="M0 622H390" stroke="#5d8f88" stroke-width="6"/>
+<path d="M-40 844L120 622M110 844L205 622M260 844L290 622M410 844L375 622M0 700H390M0 772H390" stroke="#679b94" stroke-width="4"/>
+<rect y="452" width="390" height="34" fill="#2a9d8f"/><rect y="452" width="390" height="6" fill="#ffd166"/><rect y="480" width="390" height="6" fill="#ffd166"/>
 <!-- janela -->
-<g><rect x="16" y="34" width="92" height="118" rx="10" fill="#fff"/><rect x="24" y="42" width="76" height="102" rx="6" fill="#cdeffb"/><path d="M24 118 L62 42 L84 42 L46 144 L24 144Z" fill="#fff" opacity=".55"/><path d="M62 42V144M24 93H100" stroke="#fff" stroke-width="6"/><circle cx="82" cy="62" r="11" fill="#ffe45e"/><path d="M30 132 q12-18 24 0 q12-22 24 0 q10-14 20 0" stroke="#37b24d" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-<!-- espelho e luzes -->
-<g><circle cx="322" cy="92" r="52" fill="#8fa9b2"/><circle cx="322" cy="92" r="45" fill="url(#espelho)"/><path d="M292 124 L338 52 L352 52 L306 132Z" fill="#fff" opacity=".5"/><circle cx="258" cy="48" r="9" fill="#fff3bf"/><circle cx="386" cy="48" r="9" fill="#fff3bf"/><rect x="254" y="38" width="136" height="6" rx="3" fill="#7e969f"/></g>
-<!-- chuveiro -->
-<g stroke="#7e969f" stroke-width="7" fill="none" stroke-linecap="round"><path d="M366 170 V238"/><path d="M366 238 q-26 4-30 24"/></g><path d="M318 264 h38 l-6 14 h-26Z" fill="#aebfc6"/><g stroke="#7fd4f2" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M326 288v18M337 288v24M348 288v18"/></g>
-<!-- toalhas laterais -->
-<g><rect x="18" y="196" width="54" height="104" rx="8" fill="#ff8fab"/><rect x="18" y="214" width="54" height="8" fill="#fff"/><rect x="18" y="278" width="54" height="8" fill="#fff"/><rect x="318" y="196" width="54" height="104" rx="8" fill="#ffd166"/><rect x="318" y="214" width="54" height="8" fill="#fff"/><rect x="318" y="278" width="54" height="8" fill="#fff"/></g>
+<g><rect x="22" y="158" width="96" height="124" fill="#ffffff"/><rect x="32" y="168" width="76" height="104" fill="#aee2f5"/><circle cx="56" cy="194" r="15" fill="#ffe066"/><path d="M32 272L70 168h16L48 272Z" fill="#ffffff" opacity=".55"/><path d="M70 168v104M32 220h76" stroke="#ffffff" stroke-width="6"/><path d="M22 158h24v124H22Z" fill="#ff8fab"/><path d="M94 158h24v124H94Z" fill="#ff8fab"/></g>
+<!-- espelho -->
+<g><circle cx="320" cy="222" r="50" fill="#7e969f"/><circle cx="320" cy="222" r="42" fill="#cfeef7"/><path d="M294 252L336 196h14L308 252Z" fill="#ffffff" opacity=".65"/></g>
+<!-- toalha pendurada -->
+<g><rect x="272" y="316" width="104" height="10" rx="5" fill="#9fb3ba"/><path d="M292 326h64v104q-32 12-64 0Z" fill="#ff8fab"/><rect x="292" y="344" width="64" height="9" fill="#ffffff"/><rect x="292" y="404" width="64" height="9" fill="#ffffff"/></g>
+<!-- quadro -->
+<g><rect x="150" y="176" width="76" height="60" fill="#ffffff"/><rect x="158" y="184" width="60" height="44" fill="#ffe8ec"/><circle cx="188" cy="206" r="15" fill="#7b6fd6"/><rect x="176" y="200" width="24" height="5" fill="#ffffff"/></g>
 <!-- pia -->
-<g><rect x="-8" y="392" width="118" height="86" rx="10" fill="#1d7874"/><rect x="8" y="408" width="38" height="52" rx="6" fill="#17635f"/><rect x="54" y="408" width="38" height="52" rx="6" fill="#17635f"/><circle cx="42" cy="434" r="4" fill="#ffd166"/><circle cx="58" cy="434" r="4" fill="#ffd166"/><ellipse cx="50" cy="392" rx="66" ry="20" fill="#fff"/><ellipse cx="50" cy="390" rx="42" ry="12" fill="#d9eef2"/><path d="M50 372 v-22 q0-12 16-12" stroke="#8fa9b2" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="8" y="352" width="16" height="30" rx="5" fill="#ff8fab"/><rect x="78" y="358" width="14" height="24" rx="5" fill="#4cc9f0"/></g>
-<!-- banheira e patinho -->
-<g><path d="M282 408 h116 v34 q0 36-38 36 h-40 q-38 0-38-36Z" fill="#fff"/><ellipse cx="340" cy="408" rx="60" ry="17" fill="#bfe9f2"/><circle cx="306" cy="398" r="13" fill="#fff"/><circle cx="330" cy="392" r="16" fill="#fff"/><circle cx="358" cy="398" r="12" fill="#fff"/><circle cx="380" cy="392" r="10" fill="#fff"/><g><ellipse cx="352" cy="398" rx="15" ry="10" fill="#ffe45e"/><circle cx="364" cy="390" r="8" fill="#ffe45e"/><path d="M371 390 l10 3-10 4Z" fill="#ff922b"/><circle cx="366" cy="388" r="1.8" fill="#222"/></g><path d="M300 478 l-8 14M376 478 l8 14" stroke="#8fa9b2" stroke-width="7" stroke-linecap="round"/></g>
+<g><rect x="34" y="566" width="30" height="86" fill="#e8f1f2"/><ellipse cx="50" cy="562" rx="58" ry="20" fill="#ffffff"/><ellipse cx="50" cy="560" rx="42" ry="13" fill="#cfeef7"/><path d="M50 540v-22h24" stroke="#7e969f" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<!-- banheira + patinho -->
+<g><path d="M272 584h118v42q0 34-38 34h-42q-38 0-38-34Z" fill="#ffffff"/><ellipse cx="331" cy="584" rx="60" ry="17" fill="#aee2f5"/><circle cx="306" cy="574" r="12" fill="#ffffff"/><circle cx="332" cy="568" r="15" fill="#ffffff"/><circle cx="356" cy="576" r="10" fill="#ffffff"/><circle cx="330" cy="560" r="9" fill="#ffd93d"/><path d="M338 560h12l-5 6h-7Z" fill="#ff8c42"/><circle cx="333" cy="557" r="2" fill="#222222"/></g>
 <!-- planta e papel -->
-<g><path d="M28 478 h44 l-6 38 H34Z" fill="#e76f51"/><path d="M50 478 q-28-34-38-30 q16 24 34 34M50 478 q-4-44 8-54 q10 28-2 54M50 478 q26-36 40-32 q-14 26-36 36" fill="#2f9e44"/></g>
-<g><rect x="352" y="322" width="34" height="44" rx="8" fill="#fff"/><ellipse cx="369" cy="322" rx="17" ry="7" fill="#e9ecef"/><path d="M352 352 h34 v26 q-17 10-34 0Z" fill="#f8f9fa"/></g>
-<g fill="#fff" opacity=".75"><circle cx="112" cy="176" r="6"/><circle cx="132" cy="150" r="4"/><circle cx="262" cy="168" r="5"/><circle cx="282" cy="142" r="3.5"/><circle cx="96" cy="330" r="5"/><circle cx="292" cy="330" r="6"/></g>
-</svg><div id="toalha" role="img" aria-label="Toalhinha"><div id="tapete"></div><div id="suporte"></div><img data-frame="normal" src="sprites/normal.webp" alt=""><img data-frame="pequena" src="sprites/pequena.webp" alt=""><img data-frame="aberta" src="sprites/aberta.webp" alt=""><img data-frame="o" src="sprites/o.webp" alt=""><img data-frame="blink" src="sprites/blink.webp" alt=""><img data-frame="blink-pequena" src="sprites/blink-pequena.webp" alt=""><img data-frame="blink-aberta" src="sprites/blink-aberta.webp" alt=""><img data-frame="blink-o" src="sprites/blink-o.webp" alt=""><img data-frame="chapada" src="sprites/chapada.webp" alt=""><img data-frame="chapada-pequena" src="sprites/chapada-pequena.webp" alt=""><img data-frame="chapada-aberta" src="sprites/chapada-aberta.webp" alt=""><img data-frame="chapada-o" src="sprites/chapada-o.webp" alt=""><img data-frame="chapada-blink" src="sprites/chapada-blink.webp" alt=""><img data-frame="chapada-blink-pequena" src="sprites/chapada-blink-pequena.webp" alt=""><img data-frame="chapada-blink-aberta" src="sprites/chapada-blink-aberta.webp" alt=""><img data-frame="chapada-blink-o" src="sprites/chapada-blink-o.webp" alt=""><img data-frame="brava" src="sprites/brava.webp" alt=""><img data-frame="brava-pequena" src="sprites/brava-pequena.webp" alt=""><img data-frame="brava-aberta" src="sprites/brava-aberta.webp" alt=""><img data-frame="brava-o" src="sprites/brava-o.webp" alt=""><img data-frame="brava-blink" src="sprites/brava-blink.webp" alt=""><img data-frame="brava-blink-pequena" src="sprites/brava-blink-pequena.webp" alt=""><img data-frame="brava-blink-aberta" src="sprites/brava-blink-aberta.webp" alt=""><img data-frame="brava-blink-o" src="sprites/brava-blink-o.webp" alt=""><img data-frame="brava-chapada" src="sprites/brava-chapada.webp" alt=""><img data-frame="brava-chapada-pequena" src="sprites/brava-chapada-pequena.webp" alt=""><img data-frame="brava-chapada-aberta" src="sprites/brava-chapada-aberta.webp" alt=""><img data-frame="brava-chapada-o" src="sprites/brava-chapada-o.webp" alt=""><img data-frame="brava-chapada-blink" src="sprites/brava-chapada-blink.webp" alt=""><img data-frame="brava-chapada-blink-pequena" src="sprites/brava-chapada-blink-pequena.webp" alt=""><img data-frame="brava-chapada-blink-aberta" src="sprites/brava-chapada-blink-aberta.webp" alt=""><img data-frame="brava-chapada-blink-o" src="sprites/brava-chapada-blink-o.webp" alt=""><img data-frame="fuma-1" src="sprites/fuma-1.webp" alt=""><img data-frame="fuma-2" src="sprites/fuma-2.webp" alt=""><img data-frame="fuma-3" src="sprites/fuma-3.webp" alt=""><img data-frame="fuma-4" src="sprites/fuma-4.webp" alt=""><img data-frame="fuma-5" src="sprites/fuma-5.webp" alt=""><img data-frame="fuma-6" src="sprites/fuma-6.webp" alt=""><img data-frame="fuma-7" src="sprites/fuma-7.webp" alt=""><img data-frame="fuma-8" src="sprites/fuma-8.webp" alt=""></div></div>
+<g><rect x="352" y="492" width="32" height="42" rx="7" fill="#ffffff"/><ellipse cx="368" cy="492" rx="16" ry="7" fill="#e9ecef"/><path d="M352 520h32v24q-16 9-32 0Z" fill="#f8f9fa"/></g>
+</svg><div id="toalha" role="img" aria-label="Toalhinha"><div id="tapete"></div><div id="sombra"></div><div id="suporte"></div><img data-frame="normal" src="sprites/normal.webp" alt=""><img data-frame="pequena" src="sprites/pequena.webp" alt=""><img data-frame="aberta" src="sprites/aberta.webp" alt=""><img data-frame="o" src="sprites/o.webp" alt=""><img data-frame="blink" src="sprites/blink.webp" alt=""><img data-frame="blink-pequena" src="sprites/blink-pequena.webp" alt=""><img data-frame="blink-aberta" src="sprites/blink-aberta.webp" alt=""><img data-frame="blink-o" src="sprites/blink-o.webp" alt=""><img data-frame="chapada" src="sprites/chapada.webp" alt=""><img data-frame="chapada-pequena" src="sprites/chapada-pequena.webp" alt=""><img data-frame="chapada-aberta" src="sprites/chapada-aberta.webp" alt=""><img data-frame="chapada-o" src="sprites/chapada-o.webp" alt=""><img data-frame="chapada-blink" src="sprites/chapada-blink.webp" alt=""><img data-frame="chapada-blink-pequena" src="sprites/chapada-blink-pequena.webp" alt=""><img data-frame="chapada-blink-aberta" src="sprites/chapada-blink-aberta.webp" alt=""><img data-frame="chapada-blink-o" src="sprites/chapada-blink-o.webp" alt=""><img data-frame="brava" src="sprites/brava.webp" alt=""><img data-frame="brava-pequena" src="sprites/brava-pequena.webp" alt=""><img data-frame="brava-aberta" src="sprites/brava-aberta.webp" alt=""><img data-frame="brava-o" src="sprites/brava-o.webp" alt=""><img data-frame="brava-blink" src="sprites/brava-blink.webp" alt=""><img data-frame="brava-blink-pequena" src="sprites/brava-blink-pequena.webp" alt=""><img data-frame="brava-blink-aberta" src="sprites/brava-blink-aberta.webp" alt=""><img data-frame="brava-blink-o" src="sprites/brava-blink-o.webp" alt=""><img data-frame="brava-chapada" src="sprites/brava-chapada.webp" alt=""><img data-frame="brava-chapada-pequena" src="sprites/brava-chapada-pequena.webp" alt=""><img data-frame="brava-chapada-aberta" src="sprites/brava-chapada-aberta.webp" alt=""><img data-frame="brava-chapada-o" src="sprites/brava-chapada-o.webp" alt=""><img data-frame="brava-chapada-blink" src="sprites/brava-chapada-blink.webp" alt=""><img data-frame="brava-chapada-blink-pequena" src="sprites/brava-chapada-blink-pequena.webp" alt=""><img data-frame="brava-chapada-blink-aberta" src="sprites/brava-chapada-blink-aberta.webp" alt=""><img data-frame="brava-chapada-blink-o" src="sprites/brava-chapada-blink-o.webp" alt=""><img data-frame="fuma-1" src="sprites/fuma-1.webp" alt=""><img data-frame="fuma-2" src="sprites/fuma-2.webp" alt=""><img data-frame="fuma-3" src="sprites/fuma-3.webp" alt=""><img data-frame="fuma-4" src="sprites/fuma-4.webp" alt=""><img data-frame="fuma-5" src="sprites/fuma-5.webp" alt=""><img data-frame="fuma-6" src="sprites/fuma-6.webp" alt=""><img data-frame="fuma-7" src="sprites/fuma-7.webp" alt=""><img data-frame="fuma-8" src="sprites/fuma-8.webp" alt=""></div></div>
 <div class="botoes">
 <button id="trocarFundo">Trocar fundo: Banheiro</button>
 <button id="olhoNormal"><svg viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="13" ry="18" fill="#fff" stroke="#222" stroke-width="2"/><ellipse cx="44" cy="20" rx="13" ry="18" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#222"/><circle cx="44" cy="20" r="4" fill="#222"/></svg><span>Frases normais</span></button>
@@ -325,5 +333,81 @@ document.getElementById('trocarFundo').addEventListener('click',e=>{
 });
 document.addEventListener('dblclick',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
+
+/* Jumpscare escondido (aprovado na previa): sem botao, sem aviso, raro.
+   Ela chapada insiste "Quer ficar doidao?" crescendo LINEAR e continuo
+   (requestAnimationFrame, taxa constante, nada de degraus) ate quase so
+   olho e boca, cobrindo balao e botoes; corte seco pro preto, some e
+   volta sa falando normal. Gatilho: 1-2,5 min apos o 1o toque ou
+   1 chance em 40 a cada toque; uma vez por abertura. ?agora=1 so
+   encurta a espera pra testar. */
+let sustoFeito=false,desbloqueada=false;
+const veu=document.getElementById('veu');
+function tocaQuer(rep){
+  return new Promise(resolve=>{
+    balao.textContent='Quer ficar doidão?';
+    const bocas=['chapada-pequena','chapada-aberta','chapada-o','chapada-aberta'];
+    let k=0;const ciclo=setInterval(()=>{baseFrame=bocas[k++%bocas.length];render();},105);
+    audio.src=(window.toalhinhaAsset?window.toalhinhaAsset('audio-orig/quer.mp3'):'audio-orig/quer.mp3');
+    audio.playbackRate=1+rep*.035;audio.volume=Math.min(1,.72+rep*.06);
+    const fim=()=>{clearInterval(ciclo);baseFrame='chapada';render();resolve();};
+    audio.onended=fim;audio.onerror=fim;
+    audio.play().catch(fim);
+    setTimeout(fim,4000);
+  });
+}
+async function jumpscare(){
+  if(sustoFeito||falando||sequencia)return;
+  sustoFeito=true;sequencia=true;falando=true;const minha=++geracao;
+  const ela=document.getElementById('toalha');
+  document.body.classList.add('susto');
+  for(const op of [.72,.18,.86,.3,.94]){veu.style.opacity=op;await espera(75);}
+  veu.style.opacity=.88;
+  chapada=true;marcaBotoes();baseFrame='chapada';render();
+  balao.textContent='Quer ficar doidão?';
+  const DUR=8200,S0=1,S1=6,t0=performance.now();
+  let rodando=true;
+  (function passo(agora){
+    if(!rodando)return;
+    const pr=Math.min(1,(agora-t0)/DUR);
+    const escala=S0+(S1-S0)*pr;
+    const achata=1-.2*pr;
+    const balanco=Math.sin((agora-t0)/90)*Math.min(2.2,pr*3);
+    ela.style.transition='none';
+    ela.style.transform='translateX('+balanco+'px) scale('+escala+','+(escala*achata)+')';
+    ela.style.filter='contrast('+(1+.3*pr)+') saturate('+(1+.4*pr)+') drop-shadow(0 0 '+(25*pr)+'px rgba(120,0,255,.45))';
+    requestAnimationFrame(passo);
+  })(t0);
+  for(let i=0;i<6;i++){
+    await tocaQuer(i);
+    if(i<5)await espera(Math.max(60,200-i*28));
+  }
+  rodando=false;
+  ela.style.transition='none';ela.style.opacity='0';balao.style.opacity='0';veu.style.opacity='1';
+  await espera(520);
+  ela.style.transform='';ela.style.filter='';ela.style.opacity='';
+  document.body.classList.remove('susto');veu.style.opacity='0';balao.style.opacity='';
+  chapada=false;marcaBotoes();baseFrame='normal';render();
+  sequencia=false;falando=false;
+  audio.playbackRate=1;audio.volume=1;
+  barulhinho('audio-orig/voltou-normal.mp3');
+  falar(FRASES.find(f=>f.id==='nao-esqueca'),++geracao);
+}
+function agendaSusto(){
+  if(sustoFeito)return;
+  const agora=new URLSearchParams(location.search).has('agora');
+  const demora=agora?900:(60000+Math.random()*90000);
+  setTimeout(function tenta(){
+    if(sustoFeito)return;
+    if(desbloqueada&&!falando&&!sequencia)jumpscare();
+    else setTimeout(tenta,15000);
+  },demora);
+}
+agendaSusto();
+document.addEventListener('pointerup',()=>{
+  const primeira=!desbloqueada;desbloqueada=true;
+  if(sustoFeito||falando||sequencia)return;
+  if(!primeira&&Math.random()<1/40)jumpscare();
+},{passive:true});
 marcaBotoes();render();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>
