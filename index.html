@@ -457,7 +457,15 @@ document.addEventListener('pointerup',()=>{
   const asset=p=>(window.toalhinhaAsset?window.toalhinhaAsset(p):p);
   const cliqueReal=new Audio(asset('audio-orig/interruptor-real.mp3'));cliqueReal.preload='auto';
   const resmungo=new Audio(asset('audio-orig/que-porra-alto.mp3'));resmungo.preload='auto';
-  let tocando=false,audioCtx=null;
+  let tocando=false,audioCtx=null,resmungoBuf=null;
+  /* iPhone bloqueia play() fora do gesto do toque (o resmungo toca 1,25s
+     depois): decodifica a fala antes e agenda no AudioContext destravado
+     pelo toque no interruptor. */
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    fetch(asset('audio-orig/que-porra-alto.mp3')).then(r=>r.arrayBuffer())
+      .then(ab=>audioCtx.decodeAudioData(ab)).then(b=>{resmungoBuf=b;}).catch(()=>{});
+  }catch(e){}
   sequencia=true;
   function mostrar(nome){Object.entries(frames).forEach(([k,img])=>img.classList.toggle('on',k===nome));}
   function som(tipo){
@@ -481,7 +489,18 @@ document.addEventListener('pointerup',()=>{
     if(tocando)return;tocando=true;
     try{cliqueReal.currentTime=0;cliqueReal.play().catch(()=>{});}catch(e){}
     intro.classList.add('play');
-    setTimeout(()=>{mostrar('bravaAberta');try{resmungo.currentTime=0;resmungo.play().catch(()=>{});}catch(e){}},1250);
+    let agendado=false;
+    try{
+      if(audioCtx&&resmungoBuf){
+        if(audioCtx.state==='suspended')audioCtx.resume();
+        const src=audioCtx.createBufferSource();src.buffer=resmungoBuf;
+        src.connect(audioCtx.destination);
+        src.start(audioCtx.currentTime+1.25);
+        agendado=true;
+      }
+    }catch(e){}
+    if(!agendado){try{resmungo.muted=true;const p=resmungo.play();if(p&&p.then)p.then(()=>{resmungo.pause();resmungo.currentTime=0;resmungo.muted=false;}).catch(()=>{resmungo.muted=false;});}catch(e){}}
+    setTimeout(()=>{mostrar('bravaAberta');if(!agendado){try{resmungo.currentTime=0;resmungo.play().catch(()=>{});}catch(e){}}},1250);
     setTimeout(()=>mostrar('bravaPequena'),1420);
     setTimeout(()=>mostrar('bravaAberta'),1560);
     setTimeout(()=>mostrar('brava'),1780);
