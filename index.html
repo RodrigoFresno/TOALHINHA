@@ -456,7 +456,8 @@ document.addEventListener('pointerup',()=>{
   intro.querySelectorAll('#introEla img').forEach(i=>{frames[i.dataset.f]=i;i.decode&&i.decode().catch(()=>{});});
   const asset=p=>(window.toalhinhaAsset?window.toalhinhaAsset(p):p);
   /* Um audio so, tocado dentro do gesto do toque: clique real do
-     interruptor em 0s + "Ah, mas que porra?" (voz real) em 1,25s,
+     interruptor em 0s + "Eu sou uma toalha, caralho!" (voz real
+     dela mesma, corte de sou-toalha-encanador) em 1,25s,
      embutidos no mesmo arquivo. Nada de play()/agendamento fora do
      gesto, que o iPhone bloqueia. */
   const introAudio=new Audio(asset('audio-orig/intro-audio.mp3'));introAudio.preload='auto';introAudio.load();
@@ -486,22 +487,26 @@ document.addEventListener('pointerup',()=>{
     try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}
     intro.classList.add('play');
     setTimeout(()=>mostrar('bravaAberta'),1250);
-    setTimeout(()=>mostrar('bravaPequena'),1420);
-    setTimeout(()=>mostrar('bravaAberta'),1560);
-    setTimeout(()=>mostrar('brava'),1780);
+    setTimeout(()=>mostrar('bravaPequena'),1500);
+    setTimeout(()=>mostrar('bravaAberta'),1750);
+    setTimeout(()=>mostrar('bravaPequena'),2000);
+    setTimeout(()=>mostrar('bravaAberta'),2250);
+    setTimeout(()=>mostrar('bravaPequena'),2500);
+    setTimeout(()=>mostrar('bravaAberta'),2650);
+    setTimeout(()=>mostrar('brava'),2880);
     ela.animate([
       {left:'74%',top:'32.35%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(1,1)'},
       {left:'74%',top:'40.2%',height:'26.5dvh',transform:'translateX(-50%) rotate(-1deg) scale(.985,1.035)',offset:.62},
       {left:'74%',top:'41.3%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(1.06,.88)',offset:.8},
       {left:'74%',top:'40.7%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(.99,1.02)',offset:.92},
       {left:'74%',top:'41%',height:'26.5dvh',transform:'translateX(-50%) rotate(0deg) scale(1,1)'}
-    ],{duration:680,delay:2000,easing:'cubic-bezier(.35,.65,.35,1)',fill:'forwards'});
+    ],{duration:680,delay:2900,easing:'cubic-bezier(.35,.65,.35,1)',fill:'forwards'});
     sombra.animate([
       {left:'74%',top:'67.5%',width:'24vw',opacity:0},
       {left:'74%',top:'67.5%',width:'32vw',opacity:.75,offset:.8},
       {left:'74%',top:'67.5%',width:'30vw',opacity:.65}
-    ],{duration:680,delay:2000,easing:'ease-out',fill:'forwards'});
-    setTimeout(()=>som('queda'),2540);
+    ],{duration:680,delay:2900,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>som('queda'),3440);
     const passos=[],total=8;
     for(let i=0;i<=total;i++){
       const pr=i/total,suave=pr*pr*(3-2*pr);
@@ -509,21 +514,21 @@ document.addEventListener('pointerup',()=>{
       const tombo=(i===0||i===total)?0:(i%2?.7:-.7);
       passos.push({left:(74+(50-74)*suave)+'%',top:(41+(40.5-41)*suave+bob)+'%',height:(26.5+(47-26.5)*suave)+'dvh',transform:'translateX(-50%) rotate('+tombo+'deg) scale(1,1)',offset:pr});
     }
-    ela.animate(passos,{duration:1650,delay:2750,easing:'linear',fill:'forwards'});
+    ela.animate(passos,{duration:1650,delay:3650,easing:'linear',fill:'forwards'});
     sombra.animate([
       {left:'74%',top:'67.5%',width:'30vw',opacity:.65},
       {left:'61%',top:'76%',width:'46vw',opacity:.75,offset:.5},
       {left:'50%',top:'86.8%',width:'62vw',opacity:.8}
-    ],{duration:1650,delay:2750,easing:'ease-in-out',fill:'forwards'});
-    for(let i=1;i<total;i++)setTimeout(()=>{som('passo');mostrar(i%2?'passoA':'passoB');},2750+i*(1650/total));
-    setTimeout(()=>mostrar('passoA'),2750);
-    setTimeout(()=>mostrar('blink'),4420);
-    setTimeout(()=>mostrar('normal'),4560);
+    ],{duration:1650,delay:3650,easing:'ease-in-out',fill:'forwards'});
+    for(let i=1;i<total;i++)setTimeout(()=>{som('passo');mostrar(i%2?'passoA':'passoB');},3650+i*(1650/total));
+    setTimeout(()=>mostrar('passoA'),3650);
+    setTimeout(()=>mostrar('blink'),5320);
+    setTimeout(()=>mostrar('normal'),5460);
     setTimeout(()=>{
       intro.classList.add('fim');
       sequencia=false;desbloqueada=true;
       setTimeout(()=>intro.remove(),450);
-    },5050);
+    },5950);
   }
   interruptor.addEventListener('click',e=>{e.stopPropagation();tocar();});
 })();
